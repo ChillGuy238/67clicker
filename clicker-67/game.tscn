@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://docuo0agibol"]
+
+[ext_resource type="Texture2D" uid="uid://cfpq8ni72qvma" path="res://BG67click.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://clxnrkvwrfl70" path="res://game.gd" id="1_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://bv6w4y2rfspgl" path="res://click67no.png" id="3_7jktm"]
+[ext_resource type="Texture2D" uid="uid://d13ya31s4j27y" path="res://click67yes.png" id="4_ryrav"]
+
+[node name="game" type="Node2D" unique_id=1969230327]
+script = ExtResource("1_fc0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957792708]
+position = Vector2(300, 512.00006)
+scale = Vector2(0.6818182, 1.2704715)
+texture = ExtResource("1_80nbo")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=836683380]
+position = Vector2(328, 354)
+scale = Vector2(0.6516291, 0.618005)
+texture_normal = ExtResource("3_7jktm")
+texture_pressed = ExtResource("4_ryrav")
+
+[node name="Label" type="Label" parent="." unique_id=868063711]
+offset_left = 8.0
+offset_right = 408.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.885415, 0.00062704744, 0.8854089, 1)
+theme_override_font_sizes/font_size = 46
+text = "Счёт кликов"
+
+[connection signal="pressed" from="TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]
